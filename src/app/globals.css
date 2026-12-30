@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-baloo), "Trebuchet MS", sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+}
+
+@layer base {
+  * {
+    border-color: #e5e5e5;
+  }
+  body {
+    background: #c9f2ff;
+    color: #3a2a5a;
+  }
+}
+
+/* El juego ocupa la ventana entera: sin barra al lado. */
+html { scrollbar-width: none; }
