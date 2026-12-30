@@ -59,7 +59,7 @@ export function engineLoop(rate: number, hz: number, { cylinders, uneven, breath
 }
 
 /** Grabación de un F1 de verdad, ya en bucles de tono fijo. Los números los da scripts/super-f1/motor.py. */
-export const RECORDING = { file: "/sites/super-f1/motor-f1.wav", loops: [{ from: 0, to: 1.32379, hz: 365 }, { from: 1.32379, to: 2.01304, hz: 522 }] };
+export const RECORDING = { file: "sites/super-f1/motor-f1.wav", loops: [{ from: 0, to: 1.32379, hz: 365 }, { from: 1.32379, to: 2.01304, hz: 522 }] };
 const [REAL, UNDER] = [2.6, 0.4]; // volumen de la grabación y del motor calculado que queda debajo
 
 type Layer = { hz: number; rate: AudioParam; gain: AudioParam };

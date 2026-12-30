@@ -3,7 +3,7 @@ import type { Game } from "./game";
 import type { CharacterId } from "./roster";
 import { VOICES } from "./songVoices";
 
-export const SONG = { file: "/sites/super-f1/karaoke.m4a", title: "Row, Row, Row Your Boat" };
+export const SONG = { file: "sites/super-f1/karaoke.m4a", title: "Row, Row, Row Your Boat" };
 export const SONG_SECONDS = 60;
 const BEAT = 0.625; // s: 96 pulsos por minuto
 /** Desde aquí cantan los diez a dos voces. */

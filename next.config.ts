@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = { output: "export", turbopack: { root: import.meta.dirname } };
+// BASE_PATH: the folder of the site when it is not at the root, as on GitHub Pages.
+const nextConfig: NextConfig = { output: "export", basePath: process.env.BASE_PATH || undefined, turbopack: { root: import.meta.dirname } };
 
 export default nextConfig;

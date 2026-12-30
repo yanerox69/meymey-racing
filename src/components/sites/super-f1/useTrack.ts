@@ -25,7 +25,7 @@ export function useTrack() {
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     const abort = new AbortController();
-    fetch("/sites/super-f1/pista.json", { signal: abort.signal })
+    fetch("sites/super-f1/pista.json", { signal: abort.signal })
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();

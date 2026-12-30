@@ -81,7 +81,7 @@ const photos = new Map<string, THREE.Texture>();
 function surfacePhoto(name: "asfalto" | "enlucido" | "hierba") {
   const known = photos.get(name);
   if (known) return known;
-  const photo = new THREE.TextureLoader().load(`/sites/super-f1/modelos/${name}.jpg`);
+  const photo = new THREE.TextureLoader().load(`sites/super-f1/modelos/${name}.jpg`);
   photo.wrapS = photo.wrapT = THREE.RepeatWrapping;
   photo.anisotropy = 8;
   photos.set(name, photo);
@@ -216,7 +216,7 @@ function addTerrain(scene: THREE.Scene, data: TrackData) {
   geometry.setIndex(new THREE.BufferAttribute(index, 1));
   geometry.computeVertexNormals();
 
-  const photo = new THREE.TextureLoader().load("/sites/super-f1/terreno.jpg");
+  const photo = new THREE.TextureLoader().load("sites/super-f1/terreno.jpg");
   photo.colorSpace = THREE.SRGBColorSpace;
   photo.anisotropy = 8;
   const material = new THREE.MeshLambertMaterial({ map: photo });

@@ -8,6 +8,8 @@ A 3D racing game for children that runs in the browser: plush-toy characters, gl
 - Free driving around the beaches of the seven tracks with the other nine beside you, on a map built from real streets, a snack stop in Colonia Tovar with all ten and a ten-voice karaoke in Caracas ("Row, Row, Row Your Boat").
 - Free to play at home: no account, no ads, no purchases, and nothing is sent anywhere.
 
+**Play it online: https://yanerox69.github.io/meymey-racing/**
+
 ## Run it
 
 You need Node.js 24 or newer.

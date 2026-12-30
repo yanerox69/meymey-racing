@@ -92,7 +92,7 @@ export function Menu({ game, who, build, onWho, onBuild, onPlay, onTour, onExpre
                 <button type="button" aria-pressed={id === who} disabled={racing} onClick={() => onWho(id)} className={`grid w-full justify-items-center gap-1 rounded-3xl border-4 p-1 font-extrabold transition-transform disabled:opacity-60 max-sm:text-xs focus-visible:outline-4 focus-visible:outline-[#3a2a5a] ${id === who ? "-translate-y-1 border-[#3a2a5a] bg-[#ffd23f]" : "border-white bg-white/80 hover:-translate-y-1"}`}>
                   <span className="grid aspect-square w-full place-items-center overflow-hidden rounded-2xl" style={{ backgroundColor: `color-mix(in srgb, ${ROSTER[id].paint[0]} 35%, white)` }}>
                     {/* eslint-disable-next-line @next/next/no-img-element -- la página se exporta estática */}
-                    <img src={`/sites/super-f1/retratos/${id}.webp`} alt="" width={320} height={320} className="size-full object-cover" />
+                    <img src={`sites/super-f1/retratos/${id}.webp`} alt="" width={320} height={320} className="size-full object-cover" />
                   </span>
                   {ROSTER[id].name}
                 </button>

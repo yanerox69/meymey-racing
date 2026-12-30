@@ -46,7 +46,7 @@ export function cuesBetween(before: Game, after: Game): Cue[] {
 }
 
 /** Murmullo de las gradas en bucle, con medio segundo repetido a cada lado para recortar sin costura. */
-const CROWD = { file: "/sites/super-f1/voces/publico.m4a", from: 0.25, seconds: 24, far: 520 }; // `far`: m a los que deja de oírse
+const CROWD = { file: "sites/super-f1/voces/publico.m4a", from: 0.25, seconds: 24, far: 520 }; // `far`: m a los que deja de oírse
 const CLAPS = 28; // palmadas por segundo entre todos
 const TUNNEL = 5; // m de cerro encima
 const downloads = new Map<string, Promise<ArrayBuffer>>();
