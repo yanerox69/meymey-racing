@@ -103,7 +103,7 @@ export function createWorldScene(canvas: HTMLCanvasElement, given: World, buildO
   const moveBathers = addBathers(scene, world.data, stage.umbrellas);
   const movePlaces = addPlaces(scene, world);
 
-  // Los diez coches y los diez personajes se montan la primera vez que hacen falta.
+  // Los doce coches y los doce personajes se montan la primera vez que hacen falta.
   const cars = new Map<CharacterId, Monoplaza>();
   const carOf = (id: CharacterId) => {
     const known = cars.get(id);

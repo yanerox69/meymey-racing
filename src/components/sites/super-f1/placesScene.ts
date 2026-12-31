@@ -152,7 +152,7 @@ export function addPlaces(scene: THREE.Scene, world: World) {
     scene.add(vendor.figure);
     return vendor;
   });
-  const food: Partial<Record<Act, THREE.Group[]>> = { fresas: Array.from({ length: 10 }, bowl), hotdog: Array.from({ length: 10 }, hotdog) }; // uno para cada personaje
+  const food: Partial<Record<Act, THREE.Group[]>> = { fresas: Array.from({ length: 12 }, bowl), hotdog: Array.from({ length: 12 }, hotdog) }; // uno para cada personaje
   for (const plate of Object.values(food).flat()) { plate.visible = false; scene.add(plate); }
   const hand = new THREE.Vector3();
 

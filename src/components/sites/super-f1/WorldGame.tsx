@@ -372,7 +372,7 @@ function Play({ data }: { data: TrackData }) {
   const goal = mission && goalSpot(world, hud);
   const away = goal ? Math.hypot(goal.x - hud.me.x, goal.y - hud.me.y) : null;
   const touring = hud.tour !== null && hud.tour < MISSIONS.length;
-  const contest = hud.race ?? hud.pack; // la carrera, o la subida de los diez a Caracas
+  const contest = hud.race ?? hud.pack; // la carrera, o la subida de los doce a Caracas
   const finished = hud.tour === MISSIONS.length;
   const nearCar = hud.driving === null && [...hud.cars.filter((c) => c.kind !== "policia"), ...hud.traffic].some((c) => Math.hypot(c.x - hud.me.x, c.y - hud.me.y) < DOOR);
   const press = (down: boolean) => { held.current = new Set(down ? ["Space"] : []); }; // en pantalla táctil lo demás va por la palanca

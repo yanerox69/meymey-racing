@@ -1,4 +1,4 @@
-"""Mezcla del karaoke: acompañamiento hecho con números, las diez voces en su sitio y la tabla de bocas."""
+"""Mezcla del karaoke: acompañamiento hecho con números, las doce voces en su sitio y la tabla de bocas."""
 import subprocess
 import numpy as np
 from musica import ALL, BEAT, BEATS, CAST, KEY, LINE, PARTS, RATE, ROOT, VERSE

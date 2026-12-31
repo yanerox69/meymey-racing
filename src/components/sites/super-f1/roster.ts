@@ -1,6 +1,6 @@
-// Los diez pilotos y las piezas de sus monoplazas. Todo es diseño propio: ni equipos, ni marcas, ni pinturas reales.
+// Los doce pilotos y las piezas de sus monoplazas. Todo es diseño propio: ni equipos, ni marcas, ni pinturas reales.
 
-export const CHARACTERS = ["meymey", "mimi", "toby", "coco", "nina", "robi", "honguito", "naranjito", "lucy", "yanero"] as const;
+export const CHARACTERS = ["meymey", "mimi", "toby", "coco", "nina", "robi", "honguito", "naranjito", "lucy", "yanero", "akan", "puky"] as const;
 export type CharacterId = (typeof CHARACTERS)[number];
 
 /** Piezas intercambiables: cada hueco tiene varias formas y todas encajan entre sí. */
@@ -11,7 +11,7 @@ export const PARTS = {
   cola: { recta: "Straight", corazon: "Heart", alas: "Wings", arco: "Arch", doble: "Double" },
   adorno: {
     perro: "Puppy ears", gato: "Kitten ears", oso: "Bear ears", ardilla: "Squirrel tail", conejo: "Bunny ears",
-    antena: "Robot antenna", seta: "Mushroom hat", dragon: "Dragon wings", trenza: "Braid and bow", placa: "Silver plate",
+    antena: "Robot antenna", seta: "Mushroom hat", dragon: "Dragon wings", trenza: "Braid and bow", placa: "Silver plate", gorro: "Pompom beanie", rizo: "Curly tail",
   },
 } as const;
 export type Slot = keyof typeof PARTS;
@@ -32,6 +32,8 @@ export const ROSTER: Record<CharacterId, Character> = {
   naranjito: { id: "naranjito", name: "Naranjito", about: "The brave dragon", number: 8, car: "Blaze", paint: ["#ff7a1c", "#ffd66b", "#a83210"], build: { morro: "pico", aleron: "luna", costados: "aleta", cola: "alas", adorno: "dragon" } },
   lucy: { id: "lucy", name: "Lucy", about: "The explorer with the braid", number: 9, car: "Trailblazer", paint: ["#5fb35a", "#fff1d6", "#8a5630"], build: { morro: "largo", aleron: "hoja", costados: "aleta", cola: "corazon", adorno: "trenza" } },
   yanero: { id: "yanero", name: "Yanero", about: "The team captain", number: 10, car: "Blue Thunder", paint: ["#2d5fb8", "#3a3f49", "#dfe6ee"], build: { morro: "largo", aleron: "luna", costados: "turbina", cola: "recta", adorno: "placa" } },
+  akan: { id: "akan", name: "Akan", about: "The little explorer", number: 11, car: "Pompom Express", paint: ["#8fa6c4", "#cf2530", "#e6ae4a"], build: { morro: "pala", aleron: "luna", costados: "burbuja", cola: "doble", adorno: "gorro" } },
+  puky: { id: "puky", name: "Puky", about: "The fluffy Pomeranian", number: 12, car: "Fluffy Cloud", paint: ["#f0b56a", "#fffaf0", "#e2762f"], build: { morro: "redondo", aleron: "nube", costados: "turbina", cola: "arco", adorno: "rizo" } },
 };
 
 export const isCharacter = (value: unknown): value is CharacterId => CHARACTERS.some((id) => id === value);
@@ -46,7 +48,7 @@ export function buildFrom(id: CharacterId, saved: unknown): Build {
   return Object.fromEntries(pieces) as Build;
 }
 
-/** Los otros nueve, en el orden de la parrilla: empieza por quien sigue en la lista, para que cambie con cada piloto. */
+/** Los otros once, en el orden de la parrilla: empieza por quien sigue en la lista, para que cambie con cada piloto. */
 export const rivalsOf = (id: CharacterId): CharacterId[] => {
   const n = CHARACTERS.indexOf(id);
   return [...CHARACTERS.slice(n + 1), ...CHARACTERS.slice(0, n)];

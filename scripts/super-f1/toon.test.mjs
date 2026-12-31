@@ -16,11 +16,11 @@ const { Box3, Vector3 } = await import("three");
 const sizeOf = (thing) => { thing.updateMatrixWorld(true); const box = new Box3().setFromObject(thing); return { box, size: box.getSize(new Vector3()) }; };
 const finite = (geometry) => assert.ok(geometry.getAttribute("position").array.every(Number.isFinite) && geometry.getAttribute("color"));
 
-test("son diez y cada uno tiene su número, su nombre y su coche", () => {
-  assert.equal(CHARACTERS.length, 10);
-  for (const key of ["name", "number", "car"]) assert.equal(new Set(CHARACTERS.map((id) => ROSTER[id][key])).size, 10, key);
-  assert.equal(new Set(CHARACTERS.map((id) => JSON.stringify(ROSTER[id].build))).size, 10, "dos coches iguales");
-  for (const id of CHARACTERS) assert.ok(!rivalsOf(id).includes(id) && new Set(rivalsOf(id)).size === 9);
+test("son doce y cada uno tiene su número, su nombre y su coche", () => {
+  assert.equal(CHARACTERS.length, 12);
+  for (const key of ["name", "number", "car"]) assert.equal(new Set(CHARACTERS.map((id) => ROSTER[id][key])).size, 12, key);
+  assert.equal(new Set(CHARACTERS.map((id) => JSON.stringify(ROSTER[id].build))).size, 12, "dos coches iguales");
+  for (const id of CHARACTERS) assert.ok(!rivalsOf(id).includes(id) && new Set(rivalsOf(id)).size === 11);
 });
 for (const id of CHARACTERS) test(`${ROSTER[id].name} y su coche se arman con tamaño de verdad`, () => {
   const { car, wheels } = buildMonoplaza(id);

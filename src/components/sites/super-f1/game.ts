@@ -20,12 +20,12 @@ export type Game = {
   wanted: number; hidden: number; calm: number; caught: number;
   money: number; mission: number | null; /** Si la última misión se cumplió. */ won: boolean; /** Desafío del recorrido guiado; `MISSIONS.length` al terminarlo. */ tour: number | null; /** El recorrido es el corto. */ express: boolean; /** Pista de `TRACKS` que está puesta sobre el mar. */ grand: number | null; step: number; left: number | null; done: string[];
   notice: string; noticeFor: number; nextId: number; time: number;
-  /** Los nueve que corren también por la autopista a Caracas. */ pack: Race | null; /** Y los que van con quien juega en el paseo libre. */ friends: Friend[];
+  /** Los once que corren también por la autopista a Caracas. */ pack: Race | null; /** Y los que van con quien juega en el paseo libre. */ friends: Friend[];
   /** Último coche que se pasó rozando: cada uno se cobra una vez. */ passed: number | null;
   /** Desafíos empezados, para notar que se repite el mismo. */ begun: number; /** Veces que el juego ha recolocado el coche: ese frenazo no es un choque. */ placed: number;
 };
 export type Act = "copa" | "fresas" | "hotdog" | "hotel";
-type Goal = { text: string; place?: [x: number, y: number]; leg?: [id: string, metres: number]; limit?: number; /** Una vuelta al circuito contra los otros nueve. */ race?: true; /** En el recorrido guiado: segundos y, si empieza cerca, a cuántos metros de la meta. */ short?: { metres?: number; limit: number }; /** Se cumple a pie en ese punto exacto, con una escena. */ act?: Act };
+type Goal = { text: string; place?: [x: number, y: number]; leg?: [id: string, metres: number]; limit?: number; /** Una vuelta al circuito contra los otros onve. */ race?: true; /** En el recorrido guiado: segundos y, si empieza cerca, a cuántos metros de la meta. */ short?: { metres?: number; limit: number }; /** Se cumple a pie en ese punto exacto, con una escena. */ act?: Act };
 /** `face`: hacia dónde miran los dos, en radianes. */
 export const ACTS: Record<Act, { seconds: number; text: string; face: number }> = {
   copa: { seconds: 18, text: "You made it to the Grand Cup podium!", face: 0 },
@@ -41,7 +41,7 @@ const STORY: Mission[] = [
   { id: "hotel", title: "Karaoke in Caracas", about: "Drive up the highway and through the tunnels to the capital, against the clock. Tonight there is karaoke at El Arroyo, on Lecuna Avenue.", reward: 800, goals: [
     { text: "Take the highway to Caracas", leg: ["subida", 60] }, { text: "Reach Caracas", leg: ["subida", -200], limit: 360, short: { metres: 2000, limit: 180 } },
     { text: "Karaoke at El Arroyo, on Lecuna Avenue", place: HOTEL_DOOR, act: "hotel" }] },
-  { id: "carrera", title: "The La Guaira Grand Cup", about: "The grand finale. One full lap against the other nine: race down to La Guaira, make the U-turn and climb back up. Finish in the top three and lift the cup.", reward: 250, goals: [
+  { id: "carrera", title: "The La Guaira Grand Cup", about: "The grand finale. One full lap against the other eleven: race down to La Guaira, make the U-turn and climb back up. Finish in the top three and lift the cup.", reward: 250, goals: [
     { text: "One full lap: finish in the top three", race: true }] },
 ];
 
@@ -142,14 +142,14 @@ export function leaveGrand(given: World, game: Game): Game {
   if (game.grand === null) return game;
   return { ...seat(giveUp(game), nearestSpot(withTrack(given, null), TRACKS[game.grand].x, TRACKS[game.grand].y)), grand: null, tour: null, notice: "", noticeFor: 0 };
 }
-/** Los diez salen ya lanzados hacia Caracas; en el recorrido corto, con las patrullas detrás. */
+/** Los doce salen ya lanzados hacia Caracas; en el recorrido corto, con las patrullas detrás. */
 function climb(world: World, game: Game, step: number, goal: Goal): Game {
   const placed = bringNear(world, { ...game, step, left: goal.short?.limit ?? null }, goal.short?.metres);
   const roll = { speed: EXPRESS_ROLL, vx: Math.cos(placed.me.heading) * EXPRESS_ROLL, vy: Math.sin(placed.me.heading) * EXPRESS_ROLL };
   const path = world.paths[world.data.tramos.findIndex((t) => t.id === goal.leg?.[0])];
   const finish = path.length + (goal.leg?.[1] ?? 0);
   const pack = newPack(world, path, finish - (goal.short?.metres ?? 0), finish, game.who, EXPRESS_ROLL);
-  return say({ ...placed, pack, wanted: game.express ? EXPRESS_WANTED : 0, me: { ...placed.me, speed: EXPRESS_ROLL }, cars: placed.cars.map((c) => (c.id === placed.driving ? { ...c, ...roll } : c)) }, game.express ? "All ten race to Caracas! Beat the patrol cars" : "All ten race to Caracas!");
+  return say({ ...placed, pack, wanted: game.express ? EXPRESS_WANTED : 0, me: { ...placed.me, speed: EXPRESS_ROLL }, cars: placed.cars.map((c) => (c.id === placed.driving ? { ...c, ...roll } : c)) }, game.express ? "All twelve race to Caracas! Beat the patrol cars" : "All twelve race to Caracas!");
 }
 /** Empieza el desafío `n` del recorrido; pasado el último, el recorrido queda terminado. */
 export function tourMission(given: World, game: Game, n: number, express = false): Game {
@@ -173,7 +173,7 @@ const STRAY = 60; // m fuera de las playas: más lejos, se vuelve a la salida
 export const roaming = (game: Game) => game.mission === null && game.tour === null && game.grand === null && game.ceremony <= 0;
 /** ¿Están merendando en los puestos de la Colonia? */
 export const snacking = (game: Pick<Game, "act" | "ceremony">) => game.ceremony > 0 && (game.act === "fresas" || game.act === "hotdog");
-/** ¿Van los otros nueve con quien juega? En el paseo libre y en el viaje a la Colonia Tovar. */
+/** ¿Van los otros once con quien juega? En el paseo libre y en el viaje a la Colonia Tovar. */
 export const accompanied = (game: Game) => roaming(game) || snacking(game) || (game.mission !== null && MISSIONS[game.mission].id === "colonia");
 /** Sin desafío, nadie sale de las playas: en el borde el coche se frena, y quien venga de otra parte aparece en la bajada. */
 export function keepToBeaches(world: World, game: Game): Game {
@@ -342,7 +342,7 @@ function populate(world: World, game: Game, random: () => number): Game {
   const from = game.time < 1 ? 25 : 120;
   const traffic = game.traffic.filter((r) => far(r, me) < SEE);
   const walkers = game.walkers.filter((w) => far(w, me) < SEE / 2);
-  const most = game.pack || game.friends.length ? 0 : game.express && game.wanted ? FEW : RIDERS; // con los diez corriendo no cabe nadie más
+  const most = game.pack || game.friends.length ? 0 : game.express && game.wanted ? FEW : RIDERS; // con los doce corriendo no cabe nadie más
   for (let tries = 0; traffic.length < most && tries < 2; tries++) {
     const spot = spotAround(world, me, from, random, false);
     if (!spot) break;
@@ -435,7 +435,7 @@ function police(world: World, game: Game, dt: number): Game {
 }
 /** Segundos de la entrega de la copa en que se levanta la copa, sale el confeti, la cámara pasa detrás y se acaba la lluvia. */
 export const CONFETTI = { grab: 7.4, pop: 9, behind: 11, end: 16.8 };
-/** Los otros nueve, corran por el podio, de camino a Caracas o de paseo. */
+/** Los otros once, corran por el podio, de camino a Caracas o de paseo. */
 export const rivalsIn = (game: Pick<Game, "race" | "pack" | "friends">) => (game.race ?? game.pack)?.rivals ?? game.friends.filter((f) => Number.isFinite(f.x)); // sin hueco donde aparecer, aún no se ve
 /** Segundos que van de la entrega de la copa. */
 export const filmed = (game: Game) => ACTS.copa.seconds - game.ceremony;

@@ -9,7 +9,7 @@ const SIZE = 320;
 const WIDTH = 2000; // ancho de lámina en el que están medidos los recortes: [archivo, x, y, lado]
 const SHEETS = {
   toby: ["109f3062", 90, 120, 395], coco: ["ee06d58e", 87, 235, 360], lucy: ["32a636c8", 107, 40, 290], yanero: ["895315ca", 168, 40, 290], robi: ["3e492275", 75, 140, 430],
-  nina: ["e7370d5c", 67, 215, 470], mimi: ["150ef7dc", 87, 290, 400], meymey: ["99d30f1f", 47, 235, 480], honguito: ["c7715b26", 45, 275, 510], naranjito: ["a42e4bc0", 113, 178, 360],
+  nina: ["e7370d5c", 67, 215, 470], mimi: ["150ef7dc", 87, 290, 400], meymey: ["99d30f1f", 47, 235, 480], honguito: ["c7715b26", 45, 275, 510], naranjito: ["a42e4bc0", 113, 178, 360], akan: ["d7080b02", 1052, 108, 396], puky: ["puky", 123, 200, 442],
 };
 const { readdirSync } = await import("node:fs");
 const files = readdirSync(FROM);
@@ -38,4 +38,4 @@ for (const [id, [start, x, y, side]] of Object.entries(SHEETS)) {
   await sharp(data, { raw: info }).webp({ quality: 88 }).toFile(join(TO, `${id}.webp`));
 }
 const ids = Object.keys(SHEETS);
-if (process.argv[3]) await sharp({ create: { width: SIZE * 5, height: SIZE * 2, channels: 3, background: "white" } }).composite(ids.map((id, n) => ({ input: join(TO, `${id}.webp`), left: (n % 5) * SIZE, top: Math.floor(n / 5) * SIZE }))).png().toFile(process.argv[3]);
+if (process.argv[3]) await sharp({ create: { width: SIZE * 6, height: SIZE * 2, channels: 3, background: "white" } }).composite(ids.map((id, n) => ({ input: join(TO, `${id}.webp`), left: (n % 6) * SIZE, top: Math.floor(n / 6) * SIZE }))).png().toFile(process.argv[3]);

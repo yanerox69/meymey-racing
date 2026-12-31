@@ -1,4 +1,4 @@
-// El karaoke del Hotel El Arroyo: «Row, Row, Row Your Boat», de dominio público, cantada a diez voces con `scripts/super-f1/musica.py`.
+// El karaoke del Hotel El Arroyo: «Row, Row, Row Your Boat», de dominio público, cantada a doce voces con `scripts/super-f1/musica.py`.
 import type { Game } from "./game";
 import type { CharacterId } from "./roster";
 import { VOICES } from "./songVoices";
@@ -6,7 +6,7 @@ import { VOICES } from "./songVoices";
 export const SONG = { file: "sites/super-f1/karaoke.m4a", title: "Row, Row, Row Your Boat" };
 export const SONG_SECONDS = 60;
 const BEAT = 0.625; // s: 96 pulsos por minuto
-/** Desde aquí cantan los diez a dos voces. */
+/** Desde aquí cantan los doce a dos voces. */
 export const CHORUS = 42.5;
 const ROW = ["Row, row, row your boat,", "Gently down the stream.", "Merrily, merrily, merrily, merrily,", "Life is but a dream."];
 const LINE = 2.5; // s que dura cada verso

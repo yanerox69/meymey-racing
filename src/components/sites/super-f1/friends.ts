@@ -1,4 +1,4 @@
-// Los otros nueve en el paseo libre y en el viaje a la Colonia: cada uno conduce su F1 alrededor de quien juega.
+// Los otros once en el paseo libre y en el viaje a la Colonia: cada uno conduce su F1 alrededor de quien juega.
 import type { Game } from "./game";
 import { rivalsOf, type CharacterId } from "./roster";
 import { angleTo, freeGround, groundAt, newCar, stepCar, type Body, type Car, type World } from "./world";
@@ -7,7 +7,7 @@ import { angleTo, freeGround, groundAt, newCar, stepCar, type Body, type Car, ty
 export type Friend = Car & { who: CharacterId; stuck: number };
 
 /** Sitio de cada uno: metros por delante y a la izquierda de quien juega. El centro queda libre para conducir, y detrás va la cámara. */
-const PLACES: readonly [ahead: number, left: number][] = [[9, 4.4], [9, -4.4], [18, 4.4], [18, -4.4], [27, 4.4], [27, -4.4], [1, 5.6], [1, -5.6], [36, 4.4]];
+const PLACES: readonly [ahead: number, left: number][] = [[9, 4.4], [9, -4.4], [18, 4.4], [18, -4.4], [27, 4.4], [27, -4.4], [1, 5.6], [1, -5.6], [36, 4.4], [36, -4.4], [45, 4.4]];
 const LOST = 70; // m: más lejos, reaparece detrás de quien juega
 const PATIENCE = 1.5; // s atascado antes de reaparecer
 const BOOST = 1.25; // para que puedan volver a su sitio
@@ -74,7 +74,7 @@ function follow(world: World, me: Body, onFoot: boolean, friend: Friend, n: numb
 
 export const SNACK_TURN = 1.1; // rad entre la mirada de la pareja y la cámara mientras meriendan
 /** Metros detrás de la pareja y hacia un lado, vistos desde la cámara: nadie tapa a nadie. */
-const TABLE: readonly [back: number, side: number][] = [[1.3, 1.35], [1.3, -1.35], [1.3, 2.7], [1.3, -2.3], [2.8, 2.75], [2.8, -2.5], [2.8, 4.3], [2.8, -4.3]];
+const TABLE: readonly [back: number, side: number][] = [[1.3, 1.35], [1.3, -1.35], [1.3, 2.7], [1.3, -2.3], [2.8, 2.75], [2.8, -2.5], [2.8, 4.3], [2.8, -4.3], [4.3, 5.9], [4.3, -5.9]];
 /** Dónde meriendan de pie los que acompañan, además de la pareja. */
 export function table(world: World, game: Pick<Game, "me" | "mate">, guests: CharacterId[]): (Body & { who: CharacterId })[] {
   const { me, mate } = game;
@@ -90,7 +90,7 @@ export function table(world: World, game: Pick<Game, "me" | "mate">, guests: Cha
 /** De qué lado de la pareja se pone la cámara: del de quien juega. */
 export const snackSide = (me: Body, mate: Body) => (Math.sin(Math.atan2(mate.y - me.y, mate.x - me.x) - me.heading) > 0 ? -1 : 1);
 
-/** Un paso de los nueve; si no acompañan, no están. Durante una escena se quedan donde estaban. */
+/** Un paso de los once; si no acompañan, no están. Durante una escena se quedan donde estaban. */
 export function stepFriends(world: World, game: Game, along: boolean, dt: number): Game {
   if (!along) return game.friends.length ? { ...game, friends: [] } : game;
   if (game.ceremony > 0 && game.friends.length) return game;

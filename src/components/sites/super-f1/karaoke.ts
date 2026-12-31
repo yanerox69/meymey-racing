@@ -12,7 +12,7 @@ import { buildToon, extras, PALM, speak } from "./toon";
 const [BACK, FRONT, SIDE, TALL, STAGE] = [-2, 8.5, 5, 3.5, 0.28]; // m
 /** x, z y alto de cada cantante: quien juega y su pareja en el centro, y cuatro detrás sobre una grada. */
 const RISER = 0.6; // m
-const PLACES = [[0.4, -0.45, 0], [0.4, 0.45, 0], [0.35, -1.35, 0], [0.35, 1.35, 0], [0.25, -2.25, 0], [0.25, 2.25, 0], [-0.6, -0.9, RISER], [-0.6, 0.9, RISER], [-0.6, -1.8, RISER], [-0.6, 1.8, RISER]];
+const PLACES = [[0.4, -0.45, 0], [0.4, 0.45, 0], [0.35, -1.35, 0], [0.35, 1.35, 0], [0.25, -2.25, 0], [0.25, 2.25, 0], [-0.6, -0.9, RISER], [-0.6, 0.9, RISER], [-0.6, -1.8, RISER], [-0.6, 1.8, RISER], [-0.6, 0, RISER], [-0.6, 2.7, RISER]];
 /** Pantalla con el título o el verso que toca, barras que saltan con el compás y lo que queda de canción. */
 function songScreen() {
   const [width, height] = [1024, 576];
@@ -95,7 +95,7 @@ function addRoom(scene: THREE.Scene, screen: THREE.Texture) {
   }
   add(mergeGeometries(frames), lambert(0x121214));
   add(new THREE.BoxGeometry(3, STAGE, 7.8).translate(BACK + 1.5, STAGE / 2, 0), lambert(0x6b3f24)).castShadow = true;
-  add(new THREE.BoxGeometry(0.8, RISER, 4.6).translate(-0.6, STAGE + RISER / 2, 0), lambert(0x54301b)).castShadow = true;
+  add(new THREE.BoxGeometry(0.8, RISER, 6.2).translate(-0.6, STAGE + RISER / 2, 0), lambert(0x54301b)).castShadow = true;
   add(new THREE.BoxGeometry(0.03, 0.05, 7.8).translate(BACK + 3.02, STAGE - 0.03, 0), new THREE.MeshBasicMaterial({ color: 0xff4f8b }));
 
   // Mesas con mantel y sus velas.
@@ -140,13 +140,13 @@ const SHOTS: Shot[] = [
   { until: 8, from: [7.4, 2, 1.2], to: [5.6, 1.95, 0.4], look: [0, 1.75, 0] }, // la sala
   { until: 21, from: [3.4, 1.8, -1.9], to: [3.4, 1.8, 1.9], look: [0, 1.75, 0] }, // de lado a lado, de cerca
   { until: 33, from: [4.8, 2.1, 1.6], to: [4.6, 2, 0], look: [0, 1.75, 0] },
-  { until: CHORUS, from: [5, 1.9, -0.6], to: [4.4, 1.9, 0.6], look: [0, 1.75, 0] }, // estribillo: los diez
+  { until: CHORUS, from: [5, 1.9, -0.6], to: [4.4, 1.9, 0.6], look: [0, 1.75, 0] }, // estribillo: los doce
   { until: 48, from: [2.6, 1.7, 2.4], to: [2.8, 1.75, 1], look: [0.1, 1.7, -0.5] },
   { until: 53, from: [2.8, 1.75, -1], to: [2.6, 1.7, -2.4], look: [0.1, 1.7, 0.5] },
   { until: Infinity, from: [4.6, 1.9, 0], to: [7.2, 2.1, -0.7], look: [0, 1.7, 0] },
 ];
 
-/** Cantan los diez; `duo`, en el centro. */
+/** Cantan los doce; `duo`, en el centro. */
 export function buildKaraoke(duo: [CharacterId, CharacterId]) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x0b0708);

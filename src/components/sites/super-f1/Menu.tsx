@@ -86,7 +86,7 @@ export function Menu({ game, who, build, onWho, onBuild, onPlay, onTour, onExpre
 
         <section aria-labelledby="piloto">
           <h2 id="piloto" className="text-2xl font-extrabold">Choose your driver</h2>
-          <ul className="mt-3 grid grid-cols-5 gap-2 sm:gap-3 lg:grid-cols-10">
+          <ul className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6 sm:gap-3 lg:grid-cols-12">
             {CHARACTERS.map((id) => (
               <li key={id}>
                 <button type="button" aria-pressed={id === who} disabled={racing} onClick={() => onWho(id)} className={`grid w-full justify-items-center gap-1 rounded-3xl border-4 p-1 font-extrabold transition-transform disabled:opacity-60 max-sm:text-xs focus-visible:outline-4 focus-visible:outline-[#3a2a5a] ${id === who ? "-translate-y-1 border-[#3a2a5a] bg-[#ffd23f]" : "border-white bg-white/80 hover:-translate-y-1"}`}>
@@ -117,7 +117,7 @@ export function Menu({ game, who, build, onWho, onBuild, onPlay, onTour, onExpre
 
         <section aria-labelledby="pista">
           <h2 id="pista" className="text-2xl font-extrabold">Choose a track</h2>
-          <p className="font-semibold">You race the other nine. Finish in the top three to reach the podium.</p>
+          <p className="font-semibold">You race the other eleven. Finish in the top three to reach the podium.</p>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {MISSIONS.map((m, n) => {
               const track = m.track === undefined ? null : TRACKS[m.track];

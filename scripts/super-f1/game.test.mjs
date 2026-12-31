@@ -482,7 +482,7 @@ test("un coche golpeado se aparta y no deja atascado a quien empuja", () => {
   }
   assert.ok(hits > 8, `solo ${hits} golpes`);
 });
-test("se cambia al amigo a pie y se elige a cualquiera de los diez", () => {
+test("se cambia al amigo a pie y se elige a cualquiera de los doce", () => {
   const game = fresh();
   const next = switchPerson(game);
   assert.ok(next.who === game.pal && next.pal === game.who && next.me === game.mate);
@@ -490,7 +490,7 @@ test("se cambia al amigo a pie y se elige a cualquiera de los diez", () => {
   const racing = tourMission(world, game, 0);
   assert.equal(switchPerson(racing).who, racing.who, "en plena carrera no");
 });
-test("Yanero corre contra nueve bots distintos en todas las pistas y todos se mueven", () => {
+test("Yanero corre contra once bots distintos en todas las pistas y todos se mueven", () => {
   const races = MISSIONS.flatMap((m, n) => (m.goals[0].race ? [n] : []));
   assert.equal(races.length, 8);
   for (const n of races) {
@@ -620,21 +620,21 @@ test("en el recorrido corto, de la meta se sale en el acto a competir hacia Cara
   assert.ok(game.done.includes("pista-vasito") && game.money > begin.money && game.me.speed > 20 && game.wanted > 0);
   assert.ok(game.pack.finish - game.pack.s > 1500);
 });
-test("en el recorrido corto los diez corren también hasta Caracas", () => {
+test("en el recorrido corto los doce corren también hasta Caracas", () => {
   let game = tourMission(world, fresh(), numberOf("hotel"), true);
   let [near, longest] = [0, 0];
   for (let t = 0; t < 200 && !game.act; t += DT) {
     game = stepGame(world, game, pilot(game), DT, seeded());
     if (!game.pack) continue;
-    assert.equal(game.pack.rivals.length, 9);
+    assert.equal(game.pack.rivals.length, 11);
     assert.equal(game.traffic.length, 0);
     longest += DT;
     near = Math.max(near, game.pack.rivals.filter((r) => Math.hypot(r.x - game.me.x, r.y - game.me.y) < 150).length);
   }
-  assert.ok(near === 9 && longest > 15, `${near} cerca durante ${longest.toFixed()} s`);
+  assert.ok(near === 11 && longest > 15, `${near} cerca durante ${longest.toFixed()} s`);
   assert.deepEqual([game.act, game.pack], ["hotel", null]);
 });
-test("los nueve rivales llegan a 350 km/h en una recta", () => {
+test("los once rivales llegan a 350 km/h en una recta", () => {
   let game = tourMission(world, fresh(), numberOf("pista-yachting"));
   const sea = worldOf(world, game);
   const fastest = game.race.rivals.map(() => 0);
@@ -654,7 +654,7 @@ test("el recorrido corto repite lo que se pierde y no cambia el largo", () => {
   assert.equal(tourMission(world, begin, EXPRESS[0]).race.s, 0, "en el largo la vuelta es entera");
   assert.equal(nextTour({ tour: 0, express: false }), 1);
 });
-test("en el paseo libre acompañan los otros nueve, cerca y en tierra firme", () => {
+test("en el paseo libre acompañan los otros once, cerca y en tierra firme", () => {
   const begin = keepToBeaches(world, fresh());
   const step = (game, input) => { const next = keepToBeaches(world, stepGame(world, game, input, DT, seeded())); return stepFriends(world, next, roaming(next), DT); };
   const start = step(begin, still);
@@ -680,11 +680,11 @@ test("en el paseo libre acompañan los otros nueve, cerca y en tierra firme", ()
   const trip = tourMission(world, start, numberOf("hotel"));
   assert.equal(accompanied(trip), false);
   const racing = stepFriends(world, trip, accompanied(trip), DT);
-  assert.deepEqual([racing.friends, rivalsIn(racing).length], [[], 9], "compiten los nueve, sin los del paseo");
+  assert.deepEqual([racing.friends, rivalsIn(racing).length], [[], 11], "compiten los once, sin los del paseo");
 });
-test("en el recorrido largo los diez suben juntos a Caracas, sin patrullas", () => {
+test("en el recorrido largo los doce suben juntos a Caracas, sin patrullas", () => {
   let game = tourMission(world, fresh(), numberOf("hotel"));
-  assert.deepEqual([game.pack.rivals.length, game.wanted, game.express], [9, 0, false]);
+  assert.deepEqual([game.pack.rivals.length, game.wanted, game.express], [11, 0, false]);
   assert.ok(game.left > 60 && game.me.speed > 20);
   for (let t = 0; t < 200 && !game.act; t += DT) {
     game = stepGame(world, game, pilot(game), DT, seeded());
@@ -692,19 +692,19 @@ test("en el recorrido largo los diez suben juntos a Caracas, sin patrullas", () 
   }
   assert.deepEqual([game.act, game.pack], ["hotel", null]);
 });
-test("los otros nueve van también a la Colonia Tovar y meriendan alrededor", () => {
+test("los otros once van también a la Colonia Tovar y meriendan alrededor", () => {
   let game = tourMission(world, fresh(), numberOf("colonia"));
   const acts = new Set();
   for (let t = 0; t < 60 && accompanied(game); t += DT) {
     const next = stepGame(world, game, pilot(game), DT, seeded());
     game = stepFriends(world, next, accompanied(next), DT);
-    assert.equal(game.friends.length, accompanied(next) ? 9 : 0);
-    if (accompanied(next)) assert.equal(rivalsIn(game).filter((f) => Math.hypot(f.x - game.me.x, f.y - game.me.y) < 70).length, 9);
+    assert.equal(game.friends.length, accompanied(next) ? 11 : 0);
+    if (accompanied(next)) assert.equal(rivalsIn(game).filter((f) => Math.hypot(f.x - game.me.x, f.y - game.me.y) < 70).length, 11);
     if (!snacking(game) || acts.has(game.act)) continue;
     acts.add(game.act);
     const guests = table(world, game, game.friends.map((f) => f.who).filter((who) => who !== game.pal));
     const all = [game.me, game.mate, ...guests];
-    assert.equal(all.length, 10);
+    assert.equal(all.length, 12);
     for (const [n, a] of all.entries()) {
       assert.ok(!hitsHouse(world, a.x, a.y, a.z, 0.3) && Math.abs(a.z - game.me.z) < 1.5, `${n} no cabe`);
       for (const b of all.slice(n + 1)) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > 0.6, "dos en el mismo sitio");

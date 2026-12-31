@@ -9,7 +9,7 @@ export type Speaker = "piloto" | "amigo" | "rival" | "locutor" | "locutora" | "p
 const PACE = [0.9, 0.068]; // s que dura cada frase: un respiro y lo que tarda cada letra
 export const LINES = Object.fromEntries(Object.entries(texts).map(([id, line]) => [id, { ...line, seconds: PACE[0] + line.text.length * PACE[1] }])) as Record<LineId, { who: Speaker; text: string; seconds: number }>;
 const NAMES = { locutor: "Announcer", locutora: "Commentator", policia: "Police", vecina: "A friend", vendedora: "Vendor" };
-/** Qué personaje de los diez habla, si es uno de ellos. */
+/** Qué personaje de los doce habla, si es uno de ellos. */
 export function speakerOf(who: Speaker, game: Pick<Game, "who" | "pal" | "race">): CharacterId | null {
   if (who === "piloto") return game.who;
   if (who === "amigo") return game.pal;

@@ -1,11 +1,11 @@
 # MeyMey Racing
 
-A 3D racing game for children that runs in the browser: plush-toy characters, glossy race cars and a realistic world. Ten characters race around La Guaira, Venezuela, each in a single-seater built from its own parts. Built for the Ultimate AI Game Hackathon.
+A 3D racing game for children that runs in the browser: plush-toy characters, glossy race cars and a realistic world. Twelve characters race around La Guaira, Venezuela, each in a single-seater built from its own parts. Built for the Ultimate AI Game Hackathon.
 
-- Pick any of the ten characters. The other nine race against you as bots.
+- Pick any of the twelve characters. The other eleven race against you as bots.
 - Seven tracks floating on the Caribbean Sea, and a Grand Cup on the Caracas – La Guaira highway.
 - Swap five parts on every car: nose, front wing, sides, rear wing and topper.
-- Free driving around the beaches of the seven tracks with the other nine beside you, on a map built from real streets, a snack stop in Colonia Tovar with all ten and a ten-voice karaoke in Caracas ("Row, Row, Row Your Boat").
+- Free driving around the beaches of the seven tracks with the other eleven beside you, on a map built from real streets, a snack stop in Colonia Tovar with all twelve and a twelve-voice karaoke in Caracas ("Row, Row, Row Your Boat").
 - Free to play at home: no account, no ads, no purchases, and nothing is sent anywhere.
 
 **Play it online: https://yanerox69.github.io/meymey-racing/**
@@ -28,7 +28,7 @@ npm run build   # static site in out/
 
 ## Judges' guide
 
-Short on time? Press "Quick tour" in the menu. It shows a race finish, all ten racing up to Caracas with the police behind them, karaoke and the cup in about 5 minutes. "Skip challenge" moves on to the next one.
+Short on time? Press "Quick tour" in the menu. It shows a race finish, all twelve racing up to Caracas with the police behind them, karaoke and the cup in about 5 minutes. "Skip challenge" moves on to the next one.
 
 To win a race, finish in the top three. If you do not, the race starts again by itself.
 
@@ -53,9 +53,9 @@ On a tablet or phone, a joystick and buttons appear.
 | 5 | Playa Yachting Club | A straight almost 2 km long | 110 |
 | 6 | Playa Mare | Short lap, many corners | 94 |
 | 7 | Playa Marina Grande | The slowest lap: brake early | 105 |
-| 8 | Karaoke in Caracas | All ten race up the highway against the clock | 108 |
+| 8 | Karaoke in Caracas | All twelve race up the highway against the clock | 108 |
 | 9 | Playa Caleta | A very long start straight | 87 |
-| 10 | The La Guaira Grand Cup | One lap with U-turns against all nine | 131 |
+| 10 | The La Guaira Grand Cup | One lap with U-turns against all eleven | 131 |
 
 The times come from the test robot, which plays the whole tour in about 17 minutes. A first-time player will need longer.
 
@@ -66,7 +66,7 @@ The times come from the test robot, which plays the whole tour in about 17 minut
 | Claude Code (Claude Opus) | Wrote the game code, the map pipeline, the procedural 3D characters, cars and scenery, the karaoke arrangement, the tests and the documentation |
 | PakFlow (Google Flow, Nano Banana 2.1) | Drew the character sheets: their faces are the driver portraits, and the 3D figures follow them |
 | Kokoro-82M | Spoke the voices mixed into the murmur of the race crowd |
-| DiffSinger, voice Chiaki v1.7 | Sang the ten karaoke voices |
+| DiffSinger, voice Chiaki v1.7 | Sang the twelve karaoke voices |
 
 Yanero directed the work: the characters, the places, the challenges and the changes.
 

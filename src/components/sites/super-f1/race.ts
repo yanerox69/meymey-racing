@@ -1,13 +1,13 @@
-// La carrera de los diez: nueve rivales que siguen el circuito, se respetan entre ellos y ajustan el ritmo a quien juega.
+// La carrera de los doce: once rivales que siguen el circuito, se respetan entre ellos y ajustan el ritmo a quien juega.
 import type { Wall } from "./circuit";
-import { rivalsOf, type CharacterId } from "./roster";
+import { CHARACTERS, rivalsOf, type CharacterId } from "./roster";
 import { along, groundAt, RAIL_GAP, slide, type Body, type Car, type Path, type World } from "./world";
 
 export type Rival = Body & { id: number; who: CharacterId; lane: number; side: number; s: number; pitch: number };
 /** `wait`: segundos hasta la salida; sigue bajando hasta -1 para poder leer «Go!». `s`: metros de quien juega. */
 export type Race = { wait: number; /** Segundos que lleva fuera de la vía quien juega. */ off: number; s: number; path: Path; marks: number[]; finish: number; rivals: Rival[] };
 
-export const RACERS = 10;
+export const RACERS = CHARACTERS.length;
 /** Hasta este puesto se sube al podio y la carrera cuenta como ganada. */
 export const PODIUM = 3;
 const COUNTDOWN = 3.6; // s
@@ -37,12 +37,12 @@ function place(world: World, path: Path, rival: Rival): Rival {
   const ahead = along(world, path, rival.s + 3);
   return { ...rival, x, y, z: groundAt(world, x, y, p.z, 1.6)?.z ?? p.z, heading: rival.heading + turn(rival.heading, p.heading) * 0.2, pitch: Math.atan2(ahead.z - p.z, 3) };
 }
-/** Los otros nueve, en dos filas por delante de `from`. */
+/** Los otros once, en dos filas por delante de `from`. */
 const grid = (world: World, path: Path, from: number, who: CharacterId, speed: number) => rivalsOf(who).map((racer, n) => {
   const s = from + ROW * (RACERS - 1 - n);
   return place(world, path, { id: -1 - n, who: racer, lane: world.track ? LANES[n % LANES.length] : FILE, side: n % 2 ? 2.4 : -2.4, s, pitch: 0, x: 0, y: 0, z: 0, vz: 0, speed, heading: along(world, path, s).heading });
 });
-/** Los nueve acompañan a quien juega por una calle, ya lanzados y sin puestos ni meta que ganar. */
+/** Los once acompañan a quien juega por una calle, ya lanzados y sin puestos ni meta que ganar. */
 export const newPack = (world: World, path: Path, from: number, finish: number, who: CharacterId, speed: number): Race => ({ wait: -1, off: 0, s: from, path, marks: [finish], finish, rivals: grid(world, path, from, who, speed) });
 /** Corren todos menos `who`, que sale el último. `metres`: solo el final de la vuelta; sin él, entera. */
 export function newRace(world: World, metres = Infinity, who: CharacterId = "meymey"): Race | null {
@@ -52,14 +52,14 @@ export function newRace(world: World, metres = Infinity, who: CharacterId = "mey
   const from = Math.max(0, finish - metres);
   return { wait: COUNTDOWN, off: 0, s: from, path, marks, finish, rivals: grid(world, path, from, who, 0) };
 }
-/** Puesto de quien juega, del 1 al 10. */
+/** Puesto de quien juega, del 1 al 12. */
 export const placeIn = (race: Race) => 1 + race.rivals.filter((r) => r.s > race.s).length;
 /** Metros del próximo giro, o de la meta. */
 export const nextMark = (race: Race) => race.marks.find((m) => m > race.s) ?? race.finish;
-export const ordinal = (n: number) => `${n}${["st", "nd", "rd"][n - 1] ?? "th"}`; // solo del 1 al 10
+export const ordinal = (n: number) => `${n}${["st", "nd", "rd"][n - 1] ?? "th"}`; // solo del 1 al 12
 /** Cuántos rivales han cruzado ya la meta. */
 export const finishers = (race: Race) => race.rivals.filter((r) => r.s >= race.finish).length;
-/** Los diez por orden de llegada, con quien juega en su puesto. */
+/** Los doce por orden de llegada, con quien juega en su puesto. */
 export const standings = (race: Race, who: CharacterId): CharacterId[] => [...race.rivals, { who, s: race.s }].sort((a, b) => b.s - a.s).map((r) => r.who);
 
 const [GRIP, STOPPING] = [22, 20]; // m/s²: algo menos de lo que da el coche, para avisar con tiempo
@@ -154,7 +154,7 @@ function stopAt(car: Car, wall: Wall): Car {
   const [vx, vy] = [car.vx - c * into, car.vy - s * into];
   return { ...car, x: car.x - c * (ahead + 2.6), y: car.y - s * (ahead + 2.6), vx, vy, speed: vx * Math.cos(car.heading) + vy * Math.sin(car.heading) };
 }
-/** Un paso de los nueve cuando solo acompañan. */
+/** Un paso de los once cuando solo acompañan. */
 export function stepPack(world: World, before: Race, me: Body, car: Car | undefined, dt: number): { race: Race; car: Car | undefined } {
   const race = { ...before, s: progress(world, before, me) };
   const rivals = race.rivals.map((r) => drive(world, race, r, me, dt));

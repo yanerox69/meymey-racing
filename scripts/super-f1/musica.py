@@ -1,4 +1,4 @@
-"""El karaoke: «Row, Row, Row Your Boat» (dominio público) cantada por los diez personajes.
+"""El karaoke: «Row, Row, Row Your Boat» (dominio público) cantada por los doce personajes.
 
 Uso: python musica.py <carpeta de la voz Chiaki> <carpeta de trabajo> [personaje]
 Con un personaje solo canta su parte; sin él, canta lo que falte, mezcla y escribe
@@ -35,12 +35,13 @@ CAST = {  # todas infantiles; las ardillitas cantan una octava más arriba
     "coco": (12, 0.8, 11, 1, 0, 0.5, -0.010), "nina": (0, 0.9, 6, -1, 1.5, -0.5, 0.020),
     "robi": (0, 0.2, 4, 1, -1, 0.22, 0.000), "honguito": (12, 1.0, 12, -0.5, 0.5, -0.24, 0.026),
     "naranjito": (0, -0.2, 3, 2, 0, 0.42, 0.008), "lucy": (0, 0.3, 3, 0, 0, -0.42, 0.006),
+    "akan": (0, 1.0, 8, -0.5, 1, 0.16, 0.022), "puky": (12, 0.7, 10, 0.5, 0, -0.56, 0.010),
 }
 HIGH = ["lucy", "nina", "naranjito"]  # hacen la segunda voz al final
 # Quién canta cada tramo: pulso, versos, grupo, melodía.
 ALL = list(CAST)
-ROUND = [["meymey", "yanero", "lucy"], ["mimi", "toby", "robi"], ["coco", "naranjito"], ["nina", "honguito"]]
-JOIN = [2, 5, 7, 10]  # en la segunda vuelta se van sumando, verso a verso
+ROUND = [["meymey", "yanero", "lucy"], ["mimi", "toby", "robi"], ["coco", "naranjito", "akan"], ["nina", "honguito", "puky"]]
+JOIN = [2, 5, 8, 12]  # en la segunda vuelta se van sumando, verso a verso
 PARTS = (
     [(8, (0, 1, 2, 3), ALL, "main")]
     + [(24 + LINE * n, (n,), ALL[:many], "main") for n, many in enumerate(JOIN)]

@@ -15,11 +15,11 @@ const [UPPER, SHIN] = [0.19, 0.19];
 /** Palma de la mano, vista desde el codo. */
 export const PALM: Vec = [0.02, -0.21, 0];
 
-const { ink, snow, smoke, bear, squirrel, sand, gold, dragon, mushroom } = FUR_COLOURS;
+const { ink, snow, smoke, bear, squirrel, sand, gold, dragon, mushroom, apricot } = FUR_COLOURS;
 type Outfit = {
   /** Acabado de la piel. */ skin: number;
   trunk: number; belly?: number; back?: number; arm: number; hand: number; leg: number; foot: number; belt?: number;
-  /** Color de la manga corta, si lleva. */ sleeve?: number; /** Pantalón de tela y botas. */ trousers?: true; claws?: number;
+  /** Color de la manga, si lleva. */ sleeve?: number; /** La manga llega a la muñeca. */ long?: true; /** Pantalón de tela y botas. */ trousers?: true; claws?: number;
 };
 const OUTFITS: Record<CharacterId, Outfit> = {
   meymey: { skin: 1.5, trunk: ink, belly: snow, arm: ink, hand: snow, leg: ink, foot: snow },
@@ -32,6 +32,8 @@ const OUTFITS: Record<CharacterId, Outfit> = {
   naranjito: { skin: SCALES, trunk: dragon, belly: 0xe9cf9a, arm: dragon, hand: dragon, leg: dragon, foot: dragon, claws: gold },
   lucy: { skin: SKIN, trunk: 0xe9dfc6, arm: 0xe9ab86, hand: 0xe9ab86, leg: 0x94794a, foot: 0x5f301c, belt: 0x4f2817, sleeve: 0xe9dfc6, trousers: true },
   yanero: { skin: SKIN, trunk: 0x2f2d2b, arm: 0xdc9a76, hand: 0xdc9a76, leg: 0x27446f, foot: 0x141416, sleeve: 0x2f2d2b, trousers: true },
+  akan: { skin: SKIN, trunk: 0xb81d28, arm: 0xf0b795, hand: 0xf0b795, leg: 0xeee2c4, foot: 0xa9743f, sleeve: 0xb81d28, long: true, trousers: true },
+  puky: { skin: 1.7, trunk: apricot, belly: snow, arm: apricot, hand: snow, leg: apricot, foot: snow },
 };
 const move = (shapes: THREE.BufferGeometry[], y: number) => shapes.map((s) => s.translate(0, y, 0));
 
@@ -113,7 +115,7 @@ function footOf(id: CharacterId) {
   ];
 }
 function armOf(figure: THREE.Group, id: CharacterId, side: 1 | -1): Arm {
-  const { arm, sleeve, skin } = OUTFITS[id];
+  const { arm, sleeve, long, skin } = OUTFITS[id];
   const [shoulder, elbow] = [new THREE.Group(), new THREE.Group()];
   shoulder.position.set(0, SHOULDER, side * (id === "lucy" ? 0.18 : 0.2));
   shoulder.add(toonMesh([
@@ -121,19 +123,21 @@ function armOf(figure: THREE.Group, id: CharacterId, side: 1 | -1): Arm {
     ...(sleeve === undefined ? [] : wear(CLOTH, ball(id === "nina" ? 0.084 : 0.071, [0, -0.005, side * 0.01], sleeve, undefined, 16), rod(id === "nina" ? 0.082 : 0.071, 0.067, 0.12, [0, -0.06, side * 0.014], sleeve), hoop(0.065, 0.009, [0, -0.118, side * 0.022], id === "nina" ? 0xf0e8d8 : sleeve, [Math.PI / 2, 0, 0]))),
   ], "figura"), elbow);
   elbow.position.set(0, -UPPER, side * 0.02);
-  elbow.add(toonMesh([...wear(skin, pill(0.05, 0.11, [0, -0.075, 0], arm)), ...handOf(id, PALM, side)], "figura"));
+  elbow.add(toonMesh([...(long ? wear(CLOTH, pill(0.069, 0.1, [0, -0.035, 0], sleeve ?? arm), hoop(0.053, 0.02, [0, -0.135, 0], sleeve ?? arm, [Math.PI / 2, 0, 0])) : wear(skin, pill(0.05, 0.11, [0, -0.075, 0], arm))), ...handOf(id, PALM, side)], "figura"));
   figure.add(shoulder);
   return { shoulder, elbow };
 }
 function legOf(figure: THREE.Group, id: CharacterId, side: 1 | -1) {
   const { leg, skin, trousers } = OUTFITS[id];
+  /** Ositos amarillos del pantalón de Akan. */
+  const bears = (spots: [turn: number, y: number][], out: number) => (id === "akan" ? spots.flatMap(([a, y]) => wear(CLOTH, ...[[0, 0, 0.017], [0.02, 0.017, 0.008], [0.02, -0.017, 0.008]].map(([up, aside, size]) => ball(size, [Math.cos(a) * out - Math.sin(a) * aside, y + up, Math.sin(a) * out + Math.cos(a) * aside], gold)))) : []);
   const [hip, knee] = [new THREE.Group(), new THREE.Group()];
   const finish = trousers ? CLOTH : skin;
   hip.position.set(0, HIP, side * (trousers ? 0.092 : 0.105));
-  hip.add(toonMesh(wear(finish, pill(trousers ? 0.084 : 0.088, 0.12, [0, -0.08, 0], leg)), "figura"), knee);
+  hip.add(toonMesh([...wear(finish, pill(trousers ? 0.084 : 0.088, 0.12, [0, -0.08, 0], leg)), ...bears([[0.3, -0.06], [-0.9, -0.13], [2, -0.05], [3.4, -0.12]], 0.078)], "figura"), knee);
   knee.position.y = -SHIN;
   knee.add(toonMesh([
-    ...wear(finish, pill(0.071, 0.09, [0, -0.05, 0], leg)), ...(trousers ? wear(CLOTH, hoop(0.07, 0.01, [0, -0.095, 0], leg, [Math.PI / 2, 0, 0])) : []), ...footOf(id),
+    ...wear(finish, pill(0.071, 0.09, [0, -0.05, 0], leg)), ...(trousers ? wear(CLOTH, hoop(0.07, 0.01, [0, -0.095, 0], leg, [Math.PI / 2, 0, 0])) : []), ...bears([[-0.2, -0.02], [1.1, -0.07], [2.9, -0.03], [4.4, -0.07]], 0.066), ...footOf(id),
   ], "figura"));
   figure.add(hip);
   return { hip, knee };
@@ -155,13 +159,14 @@ export function buildToon(id: CharacterId): Person {
 
 /** Quien conduce: de la cintura para arriba, con las manos en el volante. El origen es el asiento. */
 export function buildDriver(id: CharacterId) {
-  const { arm, hand, sleeve, skin } = OUTFITS[id];
+  const { arm, hand, sleeve, long, skin } = OUTFITS[id];
   const figure = new THREE.Group();
   const body = toonMesh([
     ...move(trunkOf(id), 0.2),
     ...both((side) => [
       ...wear(sleeve === undefined ? skin : CLOTH, pill(0.058, 0.15, [0.1, 0.27, side * 0.21], sleeve ?? arm, [0, 0, 0.95])),
-      ...wear(skin, pill(0.05, 0.13, [0.27, 0.22, side * 0.165], arm, [side * 0.5, 0, 1.5]), ball(0.06, [0.37, 0.24, side * 0.115], hand)),
+      ...wear(long ? CLOTH : skin, pill(long ? 0.062 : 0.05, 0.13, [0.27, 0.22, side * 0.165], long ? sleeve ?? arm : arm, [side * 0.5, 0, 1.5])),
+      ...wear(skin, ball(0.06, [0.37, 0.24, side * 0.115], hand)),
     ]),
     ...wear(LEATHER, hoop(0.13, 0.024, [0.4, 0.23, 0], 0x17161a, [0, Math.PI / 2 - 0.3, 0]), rod(0.02, 0.02, 0.16, [0.46, 0.19, 0], 0x17161a, [0, 0, 1.2])),
   ], "figura");

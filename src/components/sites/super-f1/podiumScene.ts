@@ -21,7 +21,7 @@ function trophy(colour: number) {
   ]);
 }
 
-/** `order`: los diez por orden de llegada. */
+/** `order`: los doce por orden de llegada. */
 export function buildPodium(parent: THREE.Object3D, world: World, order: CharacterId[], random: () => number) {
   const { x, y, z, heading } = podiumSpot(world);
   const group = new THREE.Group();

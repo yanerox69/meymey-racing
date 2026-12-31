@@ -1,7 +1,7 @@
-// Cabezas de los diez personajes, según sus láminas. El origen es el cuello y miran hacia +x; su derecha es +z.
+// Cabezas de los doce personajes, según sus láminas. El origen es el cuello y miran hacia +x; su derecha es +z.
 import * as THREE from "three";
 import { lock, parted, quiff, SHEEN } from "./hair";
-import { ball, bean, block, cone, cord, cutout, dome, hoop, rod, type Vec } from "./toonParts";
+import { ball, bean, block, cone, cord, cutout, dome, hoop, pill, rod, type Vec } from "./toonParts";
 import { carve, CLOTH, eye, type Lump, type Paint } from "./sculpt";
 import type { CharacterId } from "./roster";
 
@@ -25,8 +25,8 @@ function glow(...shapes: Shape[]) {
   for (const shape of shapes) { const { array } = shape.getAttribute("color"); for (let i = 0; i < array.length; i++) array[i] *= 1.7; }
   return wear(0.5, ...shapes);
 }
-export const FUR_COLOURS = { ink: 0x1b191c, snow: 0xf4f1ee, smoke: 0x8d8994, bear: 0x935022, cream: 0xe6d0a2, squirrel: 0xb0551f, sand: 0xdcc6a0, gold: 0xd9a441, dragon: 0xdd7426, mushroom: 0xe4d0a9 };
-const { ink, snow, smoke, bear, cream, squirrel, sand, gold, dragon, mushroom } = FUR_COLOURS;
+export const FUR_COLOURS = { ink: 0x1b191c, snow: 0xf4f1ee, smoke: 0x8d8994, bear: 0x935022, cream: 0xe6d0a2, squirrel: 0xb0551f, sand: 0xdcc6a0, gold: 0xd9a441, dragon: 0xdd7426, mushroom: 0xe4d0a9, apricot: 0xe9b569, tan: 0xdf8433 };
+const { ink, snow, smoke, bear, cream, squirrel, sand, gold, dragon, mushroom, apricot, tan } = FUR_COLOURS;
 
 type Look = {
   lumps: Lump[]; paints?: Paint[]; melt?: number; detail?: number;
@@ -229,9 +229,44 @@ function yanero() {
   ]);
 }
 
-const HEADS: Record<CharacterId, () => Head> = { meymey, mimi, toby, coco, nina, robi, honguito, naranjito, lucy, yanero };
+/** Gorro de punto con dos pompones y un osito cosido. */
+function beanie(wool: Colour, fluffy: Colour) {
+  const RIM = M + 0.19;
+  return [
+    ...wear(CLOTH, dome([0.325, 0.31, 0.33], [-0.015, RIM - 0.02, 0], wool)),
+    ...Array.from({ length: 44 }, (_, n) => (n * Math.PI) / 22).flatMap((a) => wear(CLOTH, pill(0.027, 0.085, [-0.01 + Math.cos(a) * 0.322, RIM + 0.012, Math.sin(a) * 0.322], wool, undefined, 7))), // vuelta de canalé
+    ...both((side) => wear(2, ball(0.105, [-0.03, M + 0.45, side * 0.235], fluffy, undefined, 18))),
+    ...wear(CLOTH, ball([0.02, 0.05, 0.055], [0.322, RIM + 0.012, -0.13], gold, [0, 0.38, 0]), ...both((side) => [ball([0.018, 0.02, 0.02], [0.322 + side * 0.016, RIM + 0.056, -0.13 + side * 0.04], gold)]), ball([0.012, 0.018, 0.022], [0.342, RIM - 0.002, -0.137], 0xf3dfb0)),
+  ];
+}
+function akan() {
+  const [skin, brown] = [0xf0b795, 0x3a241a];
+  return face({
+    lumps: flesh(skin, both((side) => [{ size: [0.12, 0.105, 0.12], at: [0.15, M - 0.1, side * 0.15] }])),
+    paints: [{ size: [0.4, 0.3, 0.4], at: [-0.24, M + 0.08, 0], colour: brown, soft: 0.08 }], blush: 0xec8a78,
+    eyes: { iris: 0x4a2716, size: 0.082, y: M + 0.012, z: 0.125, lid: 0xe09f7e }, smile: { y: M - 0.15, wide: 0.05, lift: 0.02, colour: 0x9c4a40 }, mouth: 0xb9443f,
+  }, (front) => [
+    noseOf(front, 0xeca684, M - 0.066, 0.023), ...earOf(skin, 0.29), ...brows(front, brown, M + 0.108, 0.12, 0.009, 0.034),
+    ...both((side) => wear(0.45, ball([0.05, 0.085, 0.022], [0.085, M + 0.075, side * 0.284], brown, [0, side * 0.3, 0]))),
+    ...beanie(0xa9b3c1, 0x6f86a6),
+  ]);
+}
+const puky = () => face({
+  lumps: [
+    { size: [0.31, 0.3, 0.33], at: [0, M, 0], colour: apricot, fluff: 1.6 }, { size: [0.13, 0.085, 0.13], at: [0.27, M - 0.09, 0], colour: snow, fluff: 1.05 },
+    ...both<Lump>((side) => [{ size: [0.18, 0.18, 0.15], at: [0.04, M - 0.13, side * 0.24], colour: 0xf3d9ad, fluff: 1.9 }, { size: [0.13, 0.1, 0.12], at: [0.17, M - 0.16, side * 0.1], colour: snow, fluff: 1.4 }]),
+  ],
+  paints: both<Paint>((side) => [{ size: [0.14, 0.035, 0.055], at: [0.26, M + 0.155, side * 0.115], colour: snow, soft: 0.4 }]),
+  nose: { colour: 0x3a211c, y: M - 0.04, size: 0.046 }, smile: { y: M - 0.13, wide: 0.105, lift: 0.045, colour: 0x3a2420 }, mouth: 0xd9707a,
+}, (front) => both((side) => [
+  ...wear(0, ball(0.048, [front(M + 0.055, side * 0.145) + 0.004, M + 0.055, side * 0.145], 0x120a08, undefined, 16), ball([0.007, 0.013, 0.013], [front(M + 0.055, side * 0.145) + 0.048, M + 0.075, side * 0.145 + 0.014], 0xffffff)),
+  ...wear(1.45, ball([0.055, 0.125, 0.09], [-0.02, M + 0.3, side * 0.215], tan, [side * 0.35, 0, 0], 18)), ...wear(0.95, ball([0.03, 0.082, 0.054], [0.028, M + 0.292, side * 0.212], 0xe7a08a, [side * 0.35, 0, 0])),
+]));
+
+const HEADS: Record<CharacterId, () => Head> = { meymey, mimi, toby, coco, nina, robi, honguito, naranjito, lucy, yanero, akan, puky };
 export const headOf = (id: CharacterId): Head => HEADS[id]();
 
+const [RED, NAVY] = [0xb81d28, 0x26345f];
 const paw = ([x, y, z]: Vec, size: number, colour: Colour, way: 1 | -1) => [ball([size * 0.25, size * 0.4, size * 0.5], [x, y - size * 0.25, z], colour), ...[-0.55, -0.18, 0.18, 0.55].map((k) => ball([size * 0.25, size * 0.24, size * 0.17], [x + way * 0.001, y + size * (Math.abs(k) > 0.4 ? 0.22 : 0.45), z + k * size], colour))];
 /** Mochila con tapa, bolsillo y asas. */
 const pack = (colour: Colour, dark: Colour, [l, h, w]: Vec) => wear(LEATHER, block([l, h, w], [-0.24, 0.03, 0], colour, undefined, 0.05), block([l * 0.5, h * 0.42, w * 0.7], [-0.24 - l * 0.45, -0.03, 0], colour, undefined, 0.03), block([l * 1.05, 0.022, w * 1.02], [-0.24, 0.07, 0], dark, undefined, 0.01), hoop(0.035, 0.009, [-0.24, 0.03 + h / 2, 0], dark, [0, Math.PI / 2, 0]));
@@ -251,6 +286,8 @@ export function backOf(id: CharacterId): Shape[] {
       ...wear(3, lock([[-0.12, -0.2, 0], [-0.38, -0.2, 0], [-0.5, 0.05, 0], [-0.48, 0.38, 0], [-0.58, 0.6, 0], [-0.76, 0.56, 0], [-0.8, 0.42, 0]], 0.15, 0xb2581f, 1)),
     ];
     case "nina": return wear(2, ball(0.085, [-0.27, -0.15, 0], sand));
+    case "akan": return wear(CLOTH, ball([0.1, 0.09, 0.17], [-0.17, 0.15, 0], RED, [0, 0, -0.3], 18), ball([0.07, 0.03, 0.13], [-0.16, 0.225, 0], NAVY));
+    case "puky": return wear(2.1, lock([[-0.12, -0.17, -0.04], [-0.24, -0.18, 0.07], [-0.27, -0.09, 0.16], [-0.28, 0.05, 0.13], [-0.28, 0.1, 0.01], [-0.29, 0.03, -0.07], [-0.3, -0.05, -0.01]], 0.078, 0xf3dcb4, 0.9));
     case "robi": return wear(0.6, hoop(0.2, 0.003, [0, -0.03, 0], 0xb9bcc6, [Math.PI / 2, 0, 0]));
     case "naranjito": return [
       ...wear(SCALES, lock([[-0.08, -0.17, 0], [-0.3, -0.27, 0], [-0.52, -0.22, 0.02], [-0.64, -0.02, 0.04]], 0.105, dragon, 0.6)),
@@ -266,6 +303,13 @@ export function frontOf(id: CharacterId): Shape[] {
   switch (id) {
     case "meymey": return [...straps(0xb5161f), ...wear(LEATHER, hoop(0.15, 0.024, [0.01, 0.2, 0], 0xb5161f, [Math.PI / 2, 0.12, 0])), ...wear(0.2, rod(0.04, 0.04, 0.012, [0.205, 0.115, 0], 0xd0a03a, [0, 0, Math.PI / 2])), ...wear(0.6, ...paw([0.212, 0.115, 0], 0.038, 0x241a12, 1))];
     case "coco": return straps(0xd9a916);
+    case "akan": return [
+      ...[[0.115, 0.152], [0.045, 0.172], [-0.03, 0.184], [-0.105, 0.184], [-0.175, 0.172]].flatMap(([y, out]) => wear(CLOTH, hoop(out, 0.042, [0, y, 0], RED, [Math.PI / 2, 0, 0]))), // chaqueta acolchada
+      ...wear(CLOTH, hoop(0.115, 0.034, [0.01, 0.2, 0], NAVY, [Math.PI / 2, 0.12, 0]), cord([[0.19, 0.15, 0], [0.222, 0.045, 0], [0.232, -0.06, 0], [0.222, -0.2, 0]], 0.009, 0x8f1620)),
+      ...wear(CLOTH, cutout((s) => { for (let n = 0; n < 6; n++) { const a = (n * Math.PI) / 3; if (n) s.lineTo(Math.cos(a) * 0.042, Math.sin(a) * 0.042); else s.moveTo(0.042, 0); } }, 0.014, [0.2, 0.062, -0.1], NAVY, [0, Math.PI / 2 + 0.45, 0])),
+      ...wear(0.5, ...[[-1, 0.35], [1, -0.35]].map(([way, turn]) => cord([[0.212 - way * 0.007, 0.042, -0.105 - way * 0.015], [0.212, 0.084, -0.105 - turn * 0.004]], 0.0045, 0xdfe4f0)), cord([[0.216, 0.057, -0.096], [0.208, 0.057, -0.114]], 0.004, 0xdfe4f0)), // la A del parche
+    ];
+    case "puky": return wear(2.2, ball([0.14, 0.2, 0.2], [0.075, 0.06, 0], snow, undefined, 22), ball([0.12, 0.13, 0.15], [0.09, -0.1, 0], snow, undefined, 18));
     case "toby": return [
       ...[0, 1, 2].flatMap((n) => wear(CLOTH, hoop(0.185 - n * 0.012, 0.036, [0, 0.145 + n * 0.042, 0], n % 2 ? 0x7fa374 : 0x8cb081, [Math.PI / 2, 0.1, 0]))), ...wear(CLOTH, block([0.045, 0.25, 0.12], [0.205, 0.02, 0.085], 0x86aa7b, [0, 0, 0.06], 0.02)),
       ...[-0.03, 0, 0.03].flatMap((z) => wear(CLOTH, rod(0.006, 0.006, 0.23, [0.23, 0.02, 0.085 + z], 0x739a68, [0, 0, 0.06]))),
