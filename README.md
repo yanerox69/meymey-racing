@@ -46,15 +46,15 @@ On a tablet or phone, a joystick and buttons appear.
 
 | No. | Challenge | What to do | Robot, in seconds |
 |---|---|---|---|
-| 1 | Playa Vasito | One lap: long straights | 101 |
-| 2 | Playa Candilejas | The longest lap | 131 |
-| 3 | Playa Puerto Viejo | Big sweeping corners | 116 |
+| 1 | Playa Vasito | One lap: long straights | 103 |
+| 2 | Playa Candilejas | The longest lap | 133 |
+| 3 | Playa Puerto Viejo | Big sweeping corners | 118 |
 | 4 | Trip to Colonia Tovar | Strawberries, cream and a hot dog | 14 |
-| 5 | Playa Yachting Club | A straight almost 2 km long | 110 |
+| 5 | Playa Yachting Club | A straight almost 2 km long | 111 |
 | 6 | Playa Mare | Short lap, many corners | 94 |
-| 7 | Playa Marina Grande | The slowest lap: brake early | 105 |
+| 7 | Playa Marina Grande | The slowest lap: brake early | 106 |
 | 8 | Karaoke in Caracas | All twelve race up the highway against the clock | 108 |
-| 9 | Playa Caleta | A very long start straight | 87 |
+| 9 | Playa Caleta | A very long start straight | 89 |
 | 10 | The La Guaira Grand Cup | One lap with U-turns against all eleven | 131 |
 
 The times come from the test robot, which plays the whole tour in about 17 minutes. A first-time player will need longer.

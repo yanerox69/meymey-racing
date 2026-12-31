@@ -616,7 +616,7 @@ test("en el recorrido corto, de la meta se sale en el acto a competir hacia Cara
   const at = { x: end.x, y: end.y, z: end.z, heading: end.heading, speed: 60 };
   let game = { ...begin, me: { ...begin.me, ...at }, cars: begin.cars.map((c) => ({ ...c, ...at, vx: Math.cos(end.heading) * 60, vy: Math.sin(end.heading) * 60 })), race: { ...begin.race, wait: 0, s: begin.race.finish - 1 } };
   for (let t = 0; t < 1 && game.race; t += DT) game = stepGame(sea, game, still, DT, seeded());
-  assert.deepEqual([game.mission, game.grand, game.race, game.pack?.rivals.length], [numberOf("hotel"), null, null, 9]);
+  assert.deepEqual([game.mission, game.grand, game.race, game.pack?.rivals.length], [numberOf("hotel"), null, null, 11]);
   assert.ok(game.done.includes("pista-vasito") && game.money > begin.money && game.me.speed > 20 && game.wanted > 0);
   assert.ok(game.pack.finish - game.pack.s > 1500);
 });
@@ -776,7 +776,7 @@ TRACKS.forEach((track, k) => {
     let game = tourMission(world, fresh(), n);
     let seconds = 0;
     for (; game.mission !== null && seconds < 400; seconds += 0.05) game = stepGame(worldOf(world, game), game, still, 0.05, seeded());
-    assert.match(game.notice, /You finished 10th/);
+    assert.match(game.notice, /You finished 12th/);
     console.log(track.id, `parado se pierde en ${seconds.toFixed()} s`);
     for (let t = 0; t < 6; t += 0.05) game = stepGame(worldOf(world, game), game, still, 0.05, seeded());
     assert.deepEqual([game.grand, game.mission], [k, n]);
@@ -802,13 +802,13 @@ test("cada pista va antes de un paseo y el recorrido acaba con la copa", () => {
 });
 test("la carrera espera la salida, se gana llegando primero y se repite si gana un rival", () => {
   const begin = tourMission(world, fresh(), numberOf("carrera"));
-  assert.equal(begin.race.rivals.length, 9);
+  assert.equal(begin.race.rivals.length, 11);
   const held = play(begin, { ...still, y: 1 }, 3);
   assert.ok(Math.hypot(held.me.x - begin.me.x, held.me.y - begin.me.y) < 0.5, "nadie sale antes de tiempo");
   let lost = begin;
   let seconds = 0;
   for (; lost.mission !== null && seconds < 300; seconds += DT) lost = stepGame(world, lost, still, DT, seeded());
-  assert.match(lost.notice, /You finished 10th/);
+  assert.match(lost.notice, /You finished 12th/);
   assert.ok(seconds > 100 && seconds < 260, `parado se pierde en ${seconds.toFixed()} s`);
   const again = play(lost, still, 6);
   assert.deepEqual([again.tour, again.mission], [numberOf("carrera"), numberOf("carrera")]);
