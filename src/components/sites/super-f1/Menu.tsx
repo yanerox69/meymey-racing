@@ -84,7 +84,7 @@ export function Menu({ game, who, build, onWho, onBuild, onPlay, onTour, onExpre
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 key={String(begun)} className="text-4xl font-extrabold text-white [paint-order:stroke] [-webkit-text-stroke:8px_#e8323f] sm:text-6xl">{begun ? "Paused" : "MeyMey Racing"}</h1>
-            <p translate="no" className="mt-1 font-extrabold">Made with YaneroRockstar · Release 3112261012</p>
+            <p translate="no" className="mt-1 whitespace-nowrap text-xs font-extrabold sm:text-sm">Made with YaneroRockstar · Release 3112261012</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <p key={game.money} className={`${card} px-4 py-1 text-lg font-extrabold tabular-nums`}>{`${Math.round(game.money).toLocaleString("en-US")} coins`}</p>
