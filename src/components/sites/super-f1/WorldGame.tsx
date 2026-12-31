@@ -429,7 +429,7 @@ function Play({ data }: { data: TrackData }) {
         </div>
       </div>
       {hud.race && hud.mission !== null && hud.race.wait > -1 && !paused && <p translate="no" role="status" className="pointer-events-none absolute inset-x-0 top-1/4 text-center text-8xl font-black text-white [paint-order:stroke] [-webkit-text-stroke:14px_#e8323f]">{hud.race.wait > 3 ? "" : hud.race.wait > 0 ? Math.ceil(hud.race.wait) : "Go!"}</p>}
-      {hud.noticeFor > 0 && !paused && hud.act !== "copa" && <p key={hud.notice} role="status" className={`${panel} pointer-events-none absolute inset-x-0 top-1/4 mx-auto w-fit max-w-[90%] py-3 text-center text-lg max-sm:pointer-coarse:top-[calc(100%-17rem)] sm:pointer-coarse:top-[45%]`}>{hud.notice}</p>}
+      {hud.noticeFor > 0 && !paused && hud.act !== "copa" && <p key={hud.notice} role="status" className={`${panel} pointer-events-none absolute inset-x-0 top-1/4 mx-auto w-fit max-w-[90%] py-3 text-center text-lg max-sm:pointer-coarse:top-auto max-sm:pointer-coarse:bottom-[21rem] sm:pointer-coarse:top-[45%]`}>{hud.notice}</p>}
 
       {/* En el teléfono: de pie, entre la misión y el radar; tumbado, entre la palanca y los botones. */}
       {line && !paused && (
