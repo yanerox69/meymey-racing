@@ -43,7 +43,13 @@ function Garage({ who, build }: { who: CharacterId; build: Build }) {
     observer.observe(element);
     return () => { observer.disconnect(); garage.current?.dispose(); garage.current = null; };
   }, []);
-  useEffect(() => { garage.current?.show(who, build); }, [who, build]);
+  useEffect(() => {
+    try {
+      garage.current?.show(who, build);
+    } catch (error) {
+      console.error("No se pudo mostrar el coche", error); // sin coche a la vista se puede jugar igual
+    }
+  }, [who, build]);
   return <canvas ref={canvas} role="img" aria-label="Your car" className="absolute inset-0 size-full" />;
 }
 
@@ -76,7 +82,10 @@ export function Menu({ game, who, build, onWho, onBuild, onPlay, onTour, onExpre
     <div className="absolute inset-0 z-20 overflow-y-auto bg-gradient-to-b from-[#5cc8f5]/95 to-[#c9f2ff]/95 p-4 pb-10 text-[#3a2a5a] sm:p-8">
       <div className="mx-auto grid max-w-6xl gap-6">
         <header className="flex flex-wrap items-center justify-between gap-4">
-          <h1 key={String(begun)} className="text-4xl font-extrabold text-white [paint-order:stroke] [-webkit-text-stroke:8px_#e8323f] sm:text-6xl">{begun ? "Paused" : "MeyMey Racing"}</h1>
+          <div>
+            <h1 key={String(begun)} className="text-4xl font-extrabold text-white [paint-order:stroke] [-webkit-text-stroke:8px_#e8323f] sm:text-6xl">{begun ? "Paused" : "MeyMey Racing"}</h1>
+            <p translate="no" className="mt-1 font-extrabold">Made with YaneroRockstar · Release 3112261012</p>
+          </div>
           <div className="flex flex-wrap items-center gap-3">
             <p key={game.money} className={`${card} px-4 py-1 text-lg font-extrabold tabular-nums`}>{`${Math.round(game.money).toLocaleString("en-US")} coins`}</p>
             {game.mission !== null && <button type="button" className={`${chunky} bg-white`} onClick={onQuit}>Leave the race</button>}

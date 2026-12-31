@@ -126,7 +126,7 @@ function Joystick({ onMove }: { onMove: (stick: Stick) => void }) {
 
 /** Mando de consola: palanca y gatillos, y los botones recién pulsados. */
 function readPad(held: ReadonlySet<number>, driving: boolean) {
-  const found = navigator.getGamepads().find((p) => p?.mapping === "standard");
+  const found = navigator.getGamepads?.().find((p) => p?.mapping === "standard");
   if (!found) return null;
   const tilt = (value: number) => (Math.abs(value) > 0.15 ? value : 0);
   const down = new Set(found.buttons.flatMap((b, i) => (b.pressed ? [i] : [])));

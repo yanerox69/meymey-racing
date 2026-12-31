@@ -61,7 +61,8 @@ export function streetSigns(data: Pick<TrackData, "vias" | "tramos">, crosses = 
       const end = lane[lane.length - 1];
       if (crosses(via, end.x, end.y)) {
         // La raya queda en el último punto que aún no toca la otra calle.
-        const at = lane.findLastIndex((s) => !crosses(via, s.x, s.y, SETBACK));
+        let at = lane.length - 1; // a mano: findLastIndex falta en teléfonos con un navegador anterior a 2022
+        while (at >= 0 && crosses(via, lane[at].x, lane[at].y, SETBACK)) at--;
         if (at > 1) { stops.push({ ...lane[at], width: ancho }); put(beside(lane[at], "stop")); }
       }
       if (lane.length * STEP > LONG_STREET) put(beside(lane[Math.floor(lane.length * 0.3)], "40"));
